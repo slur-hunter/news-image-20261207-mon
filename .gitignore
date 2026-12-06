@@ -1,0 +1,8 @@
+# build artifacts (not source) — renders and gate crops are regenerated
+render-v1.png
+render-v2.png
+gate-*.png
+v2-*.png
+gate-out/
+__pycache__/
+*.pyc
