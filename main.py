@@ -53,7 +53,7 @@ LEADS = [
          body=("Foreign ministers of Saudi Arabia, Iran, Turkey, Qatar, Egypt "
                "and Pakistan met at the Doha Forum. Iran's Araghchi said "
                "Tehran has begun Gulf security talks."),
-         why="First Iran-Gulf security talks since the Feb war began.",
+         why="First Iran-Gulf talks since Feb.",
          source="Al Jazeera, 7 Dec 2026"),
     dict(n=2, region="EASTERN EUROPE", status="CONFIRMED", figure="653 DRONES",
          scene="ukraine",
@@ -61,7 +61,7 @@ LEADS = [
          body=("Russia launched 653 drones and 51 missiles overnight, "
                "damaging power in eight regions. Twenty-nine were injured "
                "in Zaporizhzhia, four of them children."),
-         why="Zelenskyy warns of a fresh push to black out the grid before Christmas.",
+         why="Zelenskyy: blackout push looms.",
          source="AP, 7 Dec 2026"),
     dict(n=3, region="LEVANT", status="REPORTED", figure="TOP COMMANDER",
          scene="israel",
@@ -69,7 +69,7 @@ LEADS = [
          body=("Israel says it targeted Nafiz Sabih, the latest leader of "
                "Hamas's military wing, in an overnight Gaza strike. Hamas "
                "confirmed his death on Sunday."),
-         why="The strike lands as Israel's coalition talks hit their deadline.",
+         why="Coalition talks hit their deadline.",
          source="The Daily Jagran / AP, 7 Dec 2026"),
 ]
 
@@ -98,13 +98,13 @@ SMALL = [
          body=("The pact leads Monday's front pages in Chandigarh as "
                "New Delhi-Washington talks advance."),
          source="Bright Punjab Express, 7 Dec 2026"),
-    dict(n=8, region="NORTH AMERICA", status="OFFICIAL", figure="PART 108",
+    dict(n=8, region="N. AMERICA", status="OFFICIAL", figure="PART 108",
          scene="drone",
          headline="Drone rule deadline passes, rule pending",
          body=("The Part 108 deadline falls today, but the rule is still "
                "pending at White House review since July."),
          source="Tomorrow's Tech Future, 7 Dec 2026"),
-    dict(n=9, region="WESTERN EUROPE", status="REPORTED", figure="AI PERIL",
+    dict(n=9, region="W. EUROPE", status="REPORTED", figure="AI PERIL",
          scene="mi6",
          headline="MI6 chief warns of AI peril",
          body=("Britain's spy chief warns of AI peril but says conflict "
@@ -116,7 +116,7 @@ SMALL = [
          body=("Police arrested 120 people in a crackdown on a "
                "Chinese-backed scam network, officials said."),
          source="The Daily Jagran, 7 Dec 2026"),
-    dict(n=11, region="NORTH AMERICA", status="OFFICIAL", figure="H-1B AUDIT",
+    dict(n=11, region="N. AMERICA", status="OFFICIAL", figure="H-1B AUDIT",
          scene="h1b",
          headline="US launches audit of H-1B visas",
          body=("Washington opens an audit of H-1B visa and PERM programmes "
@@ -178,9 +178,8 @@ DATE_CHECK = [
     ("RBI repo rate hike to 6%", "announced Fri 4 Dec (MPC 2-4 Dec)", "RBI / Jagran Josh"),
 ]
 
-TICKER = ("DOHA: SIX POWERS URGE DIPLOMACY  \u2022  UKRAINE: 653 DRONES  \u2022  "
-          "ISRAEL TARGETS HAMAS CHIEF  \u2022  LUXON TAKES FINANCE  \u2022  "
-          "BOJ EYES 1.5%")
+TICKER = ("DOHA: SIX POWERS URGE DIPLOMACY \u2022 UKRAINE: 653 DRONES \u2022 "
+          "ISRAEL TARGETS HAMAS CHIEF \u2022 LUXON TAKES FINANCE")
 
 # ---------------------------------------------------------------- helpers
 WARN = []
@@ -317,14 +316,19 @@ def sc_parliament(d, x, y, w, h):
 
 def sc_recount(d, x, y, w, h):
     scene_bg(d, x, y, w, h, (240, 234, 218))
-    # ballot box + paper + magnifier + check
+    # ballot paper (clear white sheet with lines) dropping into the box
+    d.polygon([(x + w / 2 - 16, y + 6), (x + w / 2 + 14, y + 10),
+               (x + w / 2 + 8, y + h - 30), (x + w / 2 - 22, y + h - 34)],
+              fill=(255, 255, 255), outline=(120, 120, 120))
+    d.line([x + w / 2 - 12, y + 12, x + w / 2 + 8, y + 15], fill=(150, 150, 150))
+    d.line([x + w / 2 - 13, y + 18, x + w / 2 + 7, y + 21], fill=(150, 150, 150))
+    d.line([x + w / 2 - 14, y + 24, x + w / 2 + 6, y + 27], fill=(150, 150, 150))
+    # ballot box + slot
     d.rectangle([x + 12, y + h - 30, x + w - 40, y + h - 8], fill=(40, 80, 140))
     d.rectangle([x + 12, y + h - 36, x + w - 40, y + h - 30], fill=(30, 60, 110))
     d.rectangle([x + w / 2 - 14, y + h - 38, x + w / 2 + 14, y + h - 36],
                 fill=(20, 20, 20))
-    d.polygon([(x + w / 2 - 8, y + 10), (x + w / 2 + 12, y + 14),
-               (x + w / 2 + 4, y + h - 38), (x + w / 2 - 16, y + h - 42)],
-              fill=(255, 255, 255), outline=(150, 150, 150))
+    # magnifier + green check
     d.line([x + w - 34, y + 12, x + w - 22, y + 24], fill=(60, 60, 60), width=3)
     d.ellipse([x + w - 46, y + 6, x + w - 18, y + 34], outline=(60, 60, 60), width=2)
     d.line([x + w - 40, y + 18, x + w - 34, y + 26], fill=(30, 140, 60), width=3)
@@ -558,10 +562,10 @@ def build():
     y = 8
 
     # ---- masthead
-    f_title = SERIF_B(46)
+    f_title = SERIF_B(44)
     t = "THE WORLD IN ONE DAY"
     d.text((W / 2 - text_w(f_title, t) / 2, y), t, font=f_title, fill=INK)
-    y += 48
+    y += 46
     f_date = SANS_B(20)
     f_meta = SANS(14)
     f_utc = SANS_B(14)
@@ -576,13 +580,13 @@ def build():
 
     # ---- ticker (red band)
     ty = y
-    d.rectangle([MARGIN, ty, W - MARGIN, ty + 22], fill=RED)
+    d.rectangle([MARGIN, ty, W - MARGIN, ty + 20], fill=RED)
     f_tick = SANS_B(13)
     tw = text_w(f_tick, TICKER)
     if tw > CW - 16:
         WARN.append(f"ticker too wide: {tw:.0f}px > {CW - 16}")
-    d.text((MARGIN + 8, ty + 4), TICKER, font=f_tick, fill=(255, 255, 255))
-    y = ty + 22 + 4
+    d.text((MARGIN + 8, ty + 3), TICKER, font=f_tick, fill=(255, 255, 255))
+    y = ty + 20 + 2
 
     # ---- numbers strip (label BELOW number — D-02 fix)
     ny = y
@@ -597,9 +601,9 @@ def build():
         if text_w(f_lab, lab) > cell_w - 8:
             WARN.append(f"number label too wide: {lab}")
         d.text((cx - text_w(f_lab, lab) / 2, ny + 40), lab, font=f_lab, fill=GRAY)
-    d.line([MARGIN, ny + 52, W - MARGIN, ny + 52], fill=LINE, width=1)
-    reg("number-strip", MARGIN, ny, CW, 54)
-    y = ny + 54 + 4
+    d.line([MARGIN, ny + 50, W - MARGIN, ny + 50], fill=LINE, width=1)
+    reg("number-strip", MARGIN, ny, CW, 52)
+    y = ny + 52 + 2
 
     # ---- 3 lead cards
     ly = y
@@ -615,11 +619,15 @@ def build():
         f_fig = SERIF_B(19)
         d.text((cx + 28, cy + 2), s["figure"], font=f_fig, fill=INK)
         f_reg = SANS_B(10)
+        if (28 + text_w(f_fig, s["figure"]) >
+                lead_w - 8 - text_w(f_reg, s["region"]) - 3):
+            WARN.append(f"lead {s['n']} header collision: figure "
+                        f"'{s['figure']}' vs region '{s['region']}'")
         d.text((x + lead_w - 8 - text_w(f_reg, s["region"]), cy + 5),
                s["region"], font=f_reg, fill=RED)
         iy = ly + 34
-        SCENES[s["scene"]](d, x + 8, iy, lead_w - 16, 68)
-        hy = iy + 68 + 5
+        SCENES[s["scene"]](d, x + 8, iy, lead_w - 16, 60)
+        hy = iy + 60 + 5
         f_h = SERIF_B(15)
         hl = wrap(s["headline"], f_h, lead_w - 16)
         if len(hl) > 2:
@@ -632,17 +640,22 @@ def build():
         hy = draw_wrapped(d, bl[:3], x + 8, hy + 2, f_b, INK, 13)
         f_w = SANS_I(10)
         wl = wrap("WHY IT MATTERS: " + s["why"], f_w, lead_w - 16)
+        if len(wl) > 1:
+            WARN.append(f"lead {s['n']} WHY truncated to 1 line")
         hy = draw_wrapped(d, wl[:1], x + 8, hy + 2, f_w, (90, 60, 20), 12)
         f_s = SANS(10)
         src = "Source: " + s["source"]
-        d.text((x + 8, ly + lead_h - 16), src, font=f_s, fill=GRAY)
-        sw = status_tag(d, x + lead_w - 8 - 62, ly + lead_h - 16, s["status"])
+        src_y = hy + 4
+        if src_y + 12 > ly + lead_h - 3:
+            WARN.append(f"lead {s['n']} source overflows card bottom")
+        d.text((x + 8, src_y), src, font=f_s, fill=GRAY)
+        sw = status_tag(d, x + lead_w - 8 - 62, src_y, s["status"])
         reg(f"story-{s['n']}", x, ly, lead_w, lead_h)
-    y = ly + lead_h + 6
+    y = ly + lead_h + 2
 
     # ---- 10 small cards, 2 rows of 5
     small_w = (CW - 32) / 5.0
-    small_h = 152
+    small_h = 160
     for row in range(2):
         ry = y + row * (small_h + 6)
         for col in range(5):
@@ -654,11 +667,16 @@ def build():
             f_fig = SERIF_B(13)
             d.text((x + 26, cy + 2), s["figure"], font=f_fig, fill=INK)
             f_reg = SANS_B(9)
+            # header collision guard: figure must clear the region tag
+            if (26 + text_w(f_fig, s["figure"]) >
+                    small_w - 6 - text_w(f_reg, s["region"]) - 3):
+                WARN.append(f"small {s['n']} header collision: figure "
+                            f"'{s['figure']}' vs region '{s['region']}'")
             d.text((x + small_w - 6 - text_w(f_reg, s["region"]), cy + 4),
                    s["region"], font=f_reg, fill=RED)
             iy = ry + 28
-            SCENES[s["scene"]](d, x + 6, iy, small_w - 12, 50)
-            hy = iy + 50 + 4
+            SCENES[s["scene"]](d, x + 6, iy, small_w - 12, 46)
+            hy = iy + 46 + 4
             f_h = SERIF_B(12)
             hl = wrap(s["headline"], f_h, small_w - 12)
             if len(hl) > 2:
@@ -669,11 +687,23 @@ def build():
             if len(bl) > 3:
                 WARN.append(f"small {s['n']} body {len(bl)} lines")
             hy = draw_wrapped(d, bl[:3], x + 6, hy + 1, f_b, INK, 12)
+            # source on its own line AFTER the body (never a fixed y, never
+            # sharing the line with a status tag — that overlap was v1 D-01).
+            # Small cards carry no status tag; the leads carry the tags and
+            # the footer legend defines them.
             f_s = SANS(9)
-            d.text((x + 6, ry + small_h - 14), "Source: " + s["source"],
-                   font=f_s, fill=GRAY)
-            status_tag(d, x + small_w - 6 - 56, ry + small_h - 15, s["status"])
-    y = y + 2 * small_h + 6 + 4
+            src_txt = s["source"]
+            if text_w(f_s, src_txt) > small_w - 12:
+                WARN.append(f"small {s['n']} source too wide: "
+                            f"{text_w(f_s, src_txt):.0f}px")
+                src_txt = src_txt.replace(", 7 Dec 2026", ", 7 Dec")
+            src_y = max(ry + small_h - 14, hy + 4)
+            if src_y + 10 > ry + small_h - 2:
+                WARN.append(f"small {s['n']} source overflows card bottom")
+            d.text((x + 6, src_y), src_txt, font=f_s, fill=GRAY)
+    reg("small-row1", MARGIN, y, CW, small_h)
+    reg("small-row2", MARGIN, y + small_h + 6, CW, small_h)
+    y = y + 2 * small_h + 6 + 2
 
     # ---- region bars
     ry = y
@@ -696,7 +726,7 @@ def build():
     d.text((W - MARGIN - text_w(f_ml, "RED = STORIES 1-13   \u2022   NAVY = ALSO ON"),
             my), "RED = STORIES 1-13   \u2022   NAVY = ALSO ON",
            font=SANS(10), fill=GRAY)
-    mbox = (MARGIN + 6, my + 16, W - MARGIN - 6, my + 88)
+    mbox = (MARGIN + 6, my + 16, W - MARGIN - 6, my + 84)
     d.rectangle([mbox[0] - 4, mbox[1] - 4, mbox[2] + 4, mbox[3] + 4],
                 fill=(226, 234, 242), outline=CARD_LINE)
     for poly in CONTINENTS:
@@ -714,8 +744,8 @@ def build():
         f_p = SANS_B(8)
         t = str(n)
         d.text((cx - text_w(f_p, t) / 2, cy - 5), t, font=f_p, fill=(255, 255, 255))
-    reg("map-labels", MARGIN, my, CW, 92)
-    y = my + 92 + 4
+    reg("map-labels", MARGIN, my, CW, 88)
+    y = my + 88 + 4
 
     # ---- ALSO ON (two columns, one line per story — D-05 fix)
     ay = y
@@ -737,7 +767,7 @@ def build():
 
     # ---- date-check box (line-height >= 15px — L3)
     dy = y
-    d.rectangle([MARGIN, dy, W - MARGIN, dy + 74], fill=(255, 248, 240),
+    d.rectangle([MARGIN, dy, W - MARGIN, dy + 78], fill=(255, 248, 240),
                 outline=RED, width=1)
     f_dc = SANS_B(11)
     d.text((MARGIN + 8, dy + 5), "DATE CHECK \u2014 LEFT OUT: NOT MONDAY 7 DECEMBER",
@@ -747,9 +777,9 @@ def build():
         line = f"\u2022  {what} \u2014 {when} ({src}) \u2014 LEFT OUT"
         if text_w(f_d, line) > CW - 16:
             WARN.append(f"date-check {i} too wide")
-        d.text((MARGIN + 8, dy + 20 + i * 13), line, font=f_d, fill=INK)
-    reg("date-check", MARGIN, dy, CW, 74)
-    y = dy + 74 + 4
+        d.text((MARGIN + 8, dy + 20 + i * 15), line, font=f_d, fill=INK)
+    reg("date-check", MARGIN, dy, CW, 78)
+    y = dy + 78 + 4
 
     # ---- footer
     fy = y
