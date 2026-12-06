@@ -774,10 +774,13 @@ function drawRegionBars(cv: Canvas): void {
   const cellW = CW / REGIONS.length;
   REGIONS.forEach(([name, count], i) => {
     const x = Math.round(MX + i * cellW);
-    cv.text(name, x, y + 14, 2, INK);
+    cv.text(name, x, y + 16, 2, INK);
     const bw = count * 9;
-    cv.rect(x, y + 28, bw, 7, BLUE);
-    cv.text(String(count), x + bw + 6, y + 25, 2, RED);
+    cv.rect(x, y + 32, bw, 7, BLUE);
+    // v4: count at scale 1, aligned with the bar (y+32, 7px). v3 drew the
+    // count at scale 2 at y+25, which overlapped the region names (ending
+    // y+30) and the bars — the counts sat on top of the names.
+    cv.text(String(count), x + bw + 6, y + 32, 1, RED);
   });
 }
 
