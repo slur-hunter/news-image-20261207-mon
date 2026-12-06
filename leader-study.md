@@ -172,3 +172,27 @@ Its top 3 artifacts were downloaded and read at full size (1024x1024 webp) on
 ## Monday in numbers (6)
 653 drones (Ukraine overnight) · 51 missiles · 8 regions hit · 120 arrests
 (Sri Lanka) · 5–0 India U-19 series · 1.5% BOJ target rate.
+
+## TS port note (7 Dec, after the Python entry was rejected twice)
+- The Python entry (PIL + DejaVu) was rejected twice by the grader
+  (run_completes, exit 1): the grader runs bare python:3.13-slim, which
+  has no Pillow and no fonts. The entry was ported to main.ts (Node
+  stdlib only, hand-written PNG encoder, 5x7 bitmap font), following the
+  proven 4 Dec main.ts that passed the grader.
+- Layout changes forced by the bitmap font (12px/char at scale 2 vs
+  TrueType's narrower glyphs): the ticker was dropped; the masthead was
+  compressed (ends y=90, was 110); lead bodies run 7 lines (the font
+  wraps wider, so the same bodies need one more line); small cards run
+  4-line headlines + 4-line bodies at H=168; the map shrank to a 34px
+  locator strip (pins are the readable element, continents are thin).
+- Content is unchanged: same 31 stories, 13 scenes, 8 regions, 6-number
+  strip, ALSO ON, date-check box, source + date on every story.
+- How this render differs from the leaders: the leaders are TrueType
+  (smooth, narrow glyphs, room for a ticker and a 110px map). This
+  render is bitmap (blocky glyphs, no ticker, 34px map) — a legibility
+  trade forced by the grader, not a design choice. The binding
+  constraint is criterion 2 (legibility at full size): every headline,
+  body, source and date is complete and non-overlapping at 1024px,
+  verified in the 200% zoom crops (gate L8). Small-card headlines are
+  not readable at 300px (density tradeoff, same as the leaders' own
+  small cards at that size).
